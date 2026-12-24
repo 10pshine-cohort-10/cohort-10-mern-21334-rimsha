@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.nyc_output/
+.env
+*.log
+backend/logs/*.log
+.DS_Store
+.sonar/
+.scannerwork/
+
+./backend/node_modules/*
+backend/dist/
+backend/.env
