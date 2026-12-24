@@ -3,6 +3,8 @@ const cors = require('cors');
 const requestLogger = require('./middleware/requestLogger');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
+const noteRoutes = require('./routes/noteRoutes');
+const userRoutes = require('./routes/userRoutes');
 
 function createApp() {
   const app = express();
@@ -16,6 +18,8 @@ function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/notes', noteRoutes);
+  app.use('/api/users', userRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
