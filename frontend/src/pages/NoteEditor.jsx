@@ -58,7 +58,7 @@ export default function NoteEditor() {
   }
 
   return (
-    <form className="editor" onSubmit={save}>
+    <form className="editor card" onSubmit={save}>
       <h1>{id ? 'Edit note' : 'New note'}</h1>
       {error && <p className="error" role="alert">{error}</p>}
       <label>

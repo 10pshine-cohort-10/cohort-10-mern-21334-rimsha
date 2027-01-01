@@ -75,6 +75,10 @@ export default function Dashboard() {
 
   return (
     <>
+      <div className="page-head">
+        <h1>My notes</h1>
+        {notes && <span className="badge">{notes.length}</span>}
+      </div>
       <div className="toolbar">
         <input
           type="search"
@@ -83,7 +87,7 @@ export default function Dashboard() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        <Link to="/notes/new" className="button">New note</Link>
+        <Link to="/notes/new" className="button">+ New note</Link>
       </div>
       <div className="actions tools">
         <select aria-label="Sort notes" value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -108,7 +112,10 @@ export default function Dashboard() {
       {error && <p className="error" role="alert">{error}</p>}
       {!notes && !error && <p className="status">Loading…</p>}
       {notes?.length === 0 && (
-        <p className="status">{search ? 'No notes match your search.' : 'No notes yet.'}</p>
+        <div className="empty">
+          <p>{search ? 'No notes match your search.' : 'No notes yet.'}</p>
+          {!search && <small>Create your first one with the New note button.</small>}
+        </div>
       )}
       <div className="grid">
         {notes && sortNotes(notes, sort).map((note) => <NoteCard key={note.id} note={note} onDelete={remove} />)}

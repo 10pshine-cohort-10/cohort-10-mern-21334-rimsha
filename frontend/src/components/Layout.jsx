@@ -11,9 +11,15 @@ export default function Layout() {
   return (
     <>
       <header className="navbar">
-        <Link to="/" className="brand">Notes App</Link>
+        <Link to="/" className="brand">
+          <span className="logo" aria-hidden="true">N</span>
+          Notes App
+        </Link>
         <nav>
-          <Link to="/profile">{user.name}</Link>
+          <Link to="/profile" className="user" aria-label="Your profile">
+            <span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>
+            <span className="user-name">{user.name}</span>
+          </Link>
           <button type="button" className="secondary" onClick={logout}>Log out</button>
         </nav>
       </header>

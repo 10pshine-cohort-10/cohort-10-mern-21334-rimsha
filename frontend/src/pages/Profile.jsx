@@ -12,7 +12,8 @@ export default function Profile() {
   }, []);
 
   return (
-    <section className="card">
+    <section className="card profile">
+      <span className="avatar large" aria-hidden="true">{profile.name.charAt(0).toUpperCase()}</span>
       <h1>Profile</h1>
       <p><strong>Name:</strong> {profile.name}</p>
       <p><strong>Email:</strong> {profile.email}</p>

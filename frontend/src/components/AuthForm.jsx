@@ -29,6 +29,16 @@ export default function AuthForm({ mode }) {
 
   return (
     <main className="auth">
+      <section className="auth-intro">
+        <span className="logo" aria-hidden="true">N</span>
+        <p className="auth-title">Notes App</p>
+        <p>Write it down, find it later. Your notes stay private to your account.</p>
+        <ul>
+          <li>Rich text editing</li>
+          <li>Search and sort</li>
+          <li>Export and import</li>
+        </ul>
+      </section>
       <form className="card" onSubmit={submit}>
         <h1>{isSignup ? 'Sign up' : 'Log in'}</h1>
         {error && <p className="error" role="alert">{error}</p>}
