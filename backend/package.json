@@ -1,0 +1,36 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Notes app REST API",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "c8 --reporter=text --reporter=lcov --src=src mocha",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/config/initDb.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "pino-pretty": "^13.2.0",
+    "sinon": "^22.1.0",
+    "supertest": "^7.3.2"
+  },
+  "private": true
+}
