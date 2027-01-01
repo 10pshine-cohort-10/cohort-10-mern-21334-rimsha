@@ -1,0 +1,23 @@
+# Local development services only. Ports are bound to this machine.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-notes_dev_password}
+      MYSQL_DATABASE: notes_app
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  sonarqube:
+    image: sonarqube:community
+    profiles: [quality]
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+
+volumes:
+  mysql_data:
+  sonarqube_data:

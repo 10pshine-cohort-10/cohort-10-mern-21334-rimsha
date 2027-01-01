@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1f2933; }
+a { color: #2f5bea; text-decoration: none; }
+button, .button {
+  font: inherit; padding: 0.55rem 1rem; border: 1px solid #2f5bea; border-radius: 6px;
+  background: #2f5bea; color: #fff; cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.secondary { background: #fff; color: #2f5bea; }
+button.danger { background: #fff; border-color: #c0392b; color: #c0392b; }
+input { font: inherit; width: 100%; padding: 0.55rem; border: 1px solid #cbd2d9; border-radius: 6px; }
+label { display: flex; flex-direction: column; gap: 0.3rem; }
+.card { background: #fff; border: 1px solid #e4e7eb; border-radius: 10px; padding: 1.25rem; }
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.auth form { width: min(380px, 100%); display: flex; flex-direction: column; gap: 1rem; }
+.auth h1 { margin: 0; }
+.navbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.75rem 1.5rem; background: #fff; border-bottom: 1px solid #e4e7eb;
+}
+.navbar nav { display: flex; align-items: center; gap: 1rem; }
+.brand { font-weight: 700; }
+.page { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; }
+.toolbar { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
+.toolbar .button { white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.note { display: flex; flex-direction: column; gap: 0.5rem; overflow-wrap: anywhere; }
+.note h2 { margin: 0; font-size: 1.1rem; }
+.note p { margin: 0; flex: 1; }
+.note small, .status { color: #616e7c; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.editor { display: flex; flex-direction: column; gap: 1rem; }
+.editor .quill { background: #fff; }
+.editor .ql-editor { min-height: 260px; }
+.actions { display: flex; gap: 0.75rem; }
+.tools { flex-wrap: wrap; margin-bottom: 1.25rem; }
+select { font: inherit; padding: 0.55rem; border: 1px solid #cbd2d9; border-radius: 6px; }
+.error { color: #c0392b; margin: 0; }
