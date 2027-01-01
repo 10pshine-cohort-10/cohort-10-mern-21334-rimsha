@@ -18,6 +18,8 @@ const SANITIZE_OPTIONS = {
   allowedSchemes: ['http', 'https', 'mailto'],
 };
 
+const MAX_IMPORT = 100;
+
 const validate = (body = {}) => {
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   const content = typeof body.content === 'string' ? body.content : '';
@@ -51,10 +53,24 @@ const update = async (id, userId, body) => {
   return get(id, userId);
 };
 
+// Every note is validated before the first one is saved, so a bad file imports nothing.
+const importNotes = async (userId, body = {}) => {
+  const { notes } = body;
+  if (!Array.isArray(notes) || notes.length === 0 || notes.length > MAX_IMPORT) {
+    throw new AppError(400, `Provide between 1 and ${MAX_IMPORT} notes to import`);
+  }
+  const valid = notes.map((note) => validate(note || {}));
+  for (const note of valid) {
+    await noteRepository.create(userId, note);
+  }
+  logger.info({ userId, count: valid.length }, 'Notes imported');
+  return { imported: valid.length };
+};
+
 const remove = async (id, userId) => {
   const removed = await noteRepository.remove(id, userId);
   if (!removed) throw new AppError(404, 'Note not found');
   logger.info({ userId, noteId: Number(id) }, 'Note deleted');
 };
 
-module.exports = { list, get, create, update, remove };
+module.exports = { list, get, create, update, remove, importNotes };

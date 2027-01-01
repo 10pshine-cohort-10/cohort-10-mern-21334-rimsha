@@ -50,6 +50,19 @@ describe('API', () => {
     expect((await send('delete', '/api/notes/1')).status).to.equal(204);
   });
 
+  it('imports notes for the signed-in user', async () => {
+    const importNotes = sinon.stub(noteService, 'importNotes').resolves({ imported: 1 });
+    const res = await request(app).post('/api/notes/import').set('Authorization', auth)
+      .send({ notes: [{ title: 'a' }] });
+
+    expect(res.status).to.equal(201);
+    expect(importNotes.firstCall.args[0]).to.equal(5);
+
+    importNotes.rejects(new Error('boom'));
+    expect((await request(app).post('/api/notes/import').set('Authorization', auth)).status)
+      .to.equal(500);
+  });
+
   it('passes service failures to the global error handler without leaking details', async () => {
     ['list', 'get', 'create', 'update', 'remove']
       .forEach((name) => sinon.stub(noteService, name).rejects(new Error('db password wrong')));

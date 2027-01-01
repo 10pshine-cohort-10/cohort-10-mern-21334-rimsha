@@ -32,6 +32,19 @@ describe('noteService', () => {
     expect(create.firstCall.args[1].content).to.equal('<p>buy fresh milk</p>');
   });
 
+  it('imports valid notes and rejects the whole file if one is invalid', async () => {
+    const create = sinon.stub(noteRepository, 'create').resolves(1);
+
+    const result = await noteService.importNotes(2, { notes: [{ title: 'a' }, { title: 'b' }] });
+    expect(result).to.deep.equal({ imported: 2 });
+
+    create.resetHistory();
+    await rejectsWith(noteService.importNotes(2, { notes: [{ title: 'a' }, null] }), 400);
+    await rejectsWith(noteService.importNotes(2, { notes: [] }), 400);
+    await rejectsWith(noteService.importNotes(2, {}), 400);
+    expect(create.called).to.equal(false);
+  });
+
   it('requires a title', async () => {
     await rejectsWith(noteService.create(1, { title: '  ' }), 400);
   });

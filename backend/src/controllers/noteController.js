@@ -41,4 +41,12 @@ const remove = async (req, res, next) => {
   }
 };
 
-module.exports = { list, get, create, update, remove };
+const importNotes = async (req, res, next) => {
+  try {
+    res.status(201).json(await noteService.importNotes(req.userId, req.body));
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { list, get, create, update, remove, importNotes };
