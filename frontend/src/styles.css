@@ -33,6 +33,6 @@ label { display: flex; flex-direction: column; gap: 0.3rem; }
 .editor .quill { background: #fff; }
 .editor .ql-editor { min-height: 260px; }
 .actions { display: flex; gap: 0.75rem; }
-.tools { margin-bottom: 1.25rem; }
+.tools { flex-wrap: wrap; margin-bottom: 1.25rem; }
 select { font: inherit; padding: 0.55rem; border: 1px solid #cbd2d9; border-radius: 6px; }
 .error { color: #c0392b; margin: 0; }
