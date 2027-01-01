@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { request } from '../api/client.js';
 import NoteCard from '../components/NoteCard.jsx';
+import { downloadNotes, readNotesFile, sortNotes } from '../utils/notes.js';
 
 export default function Dashboard() {
   const [notes, setNotes] = useState(null);
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [sort, setSort] = useState('newest');
+  const [version, setVersion] = useState(0);
+  const fileInput = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -26,7 +31,7 @@ export default function Dashboard() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [search]);
+  }, [search, version]);
 
   const remove = async (note) => {
     if (!window.confirm(`Delete "${note.title}"?`)) return;
@@ -35,6 +40,36 @@ export default function Dashboard() {
       setNotes((current) => current.filter((item) => item.id !== note.id));
     } catch (err) {
       setError(err.message);
+    }
+  };
+
+  const exportNotes = async () => {
+    setError('');
+    setMessage('');
+    try {
+      // Export everything, not only the notes matching the current search.
+      downloadNotes(await request('/notes'));
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const importNotes = async (event) => {
+    const input = event.target;
+    const file = input.files[0];
+    if (!file) return;
+    setError('');
+    setMessage('');
+    try {
+      const body = { notes: await readNotesFile(file) };
+      const { imported } = await request('/notes/import', { method: 'POST', body });
+      setMessage(`Imported ${imported} ${imported === 1 ? 'note' : 'notes'}.`);
+      setVersion((current) => current + 1);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      // Lets the same file be chosen again.
+      input.value = '';
     }
   };
 
@@ -50,13 +85,33 @@ export default function Dashboard() {
         />
         <Link to="/notes/new" className="button">New note</Link>
       </div>
+      <div className="actions tools">
+        <select aria-label="Sort notes" value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <button type="button" className="secondary" onClick={exportNotes}>Export</button>
+        <button type="button" className="secondary" onClick={() => fileInput.current.click()}>
+          Import
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".json,application/json"
+          aria-label="Import file"
+          hidden
+          onChange={importNotes}
+        />
+      </div>
+      {message && <p className="status" role="status">{message}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {!notes && !error && <p className="status">Loading…</p>}
       {notes?.length === 0 && (
         <p className="status">{search ? 'No notes match your search.' : 'No notes yet.'}</p>
       )}
       <div className="grid">
-        {notes?.map((note) => <NoteCard key={note.id} note={note} onDelete={remove} />)}
+        {notes && sortNotes(notes, sort).map((note) => <NoteCard key={note.id} note={note} onDelete={remove} />)}
       </div>
     </>
   );

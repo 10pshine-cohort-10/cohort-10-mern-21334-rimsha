@@ -99,6 +99,50 @@ describe('dashboard', () => {
   });
 });
 
+describe('export, import and sorting', () => {
+  const chooseFile = async (text) => {
+    const file = new File([text], 'notes.json', { type: 'application/json' });
+    // jsdom does not implement File.text().
+    file.text = async () => text;
+    await userEvent.upload(screen.getByLabelText('Import file'), file);
+  };
+
+  it('sorts notes by title', async () => {
+    responses['GET /notes?q='] = [note, { ...note, id: 2, title: 'Apples' }];
+    open('/');
+    await screen.findByText('Groceries');
+
+    await userEvent.selectOptions(screen.getByLabelText('Sort notes'), 'title');
+
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent))
+      .toEqual(['Apples', 'Groceries']);
+  });
+
+  it('downloads all notes as a file', async () => {
+    responses['GET /notes'] = [note];
+    URL.createObjectURL = jest.fn(() => 'blob:notes');
+    URL.revokeObjectURL = jest.fn();
+    const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    open('/');
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Export' }));
+
+    await waitFor(() => expect(click).toHaveBeenCalled());
+  });
+
+  it('imports notes from a file and reports a bad file', async () => {
+    responses['POST /notes/import'] = { imported: 1 };
+    open('/');
+    await screen.findByText('Groceries');
+
+    await chooseFile('not json');
+    expect(await screen.findByRole('alert')).toHaveTextContent('not a valid notes file');
+
+    await chooseFile(JSON.stringify({ notes: [{ title: 'A', content: '' }] }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Imported 1 note.');
+  });
+});
+
 describe('note editor and profile', () => {
   it('creates a note and returns to the dashboard', async () => {
     open('/notes/new');

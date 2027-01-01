@@ -10,6 +10,13 @@ A full-stack notes application with user accounts and rich text notes.
 - **Testing:** Mocha and Chai (backend), Jest and Testing Library (frontend)
 - **Code quality:** SonarQube
 
+## Features
+
+- Sign up, log in and log out
+- Create, edit, delete and search rich text notes
+- Sort notes by date or title
+- Export notes to a JSON file and import them again
+
 ## Getting started
 
 You need Node.js 22.12 or newer, and MySQL 8 (or Docker).
@@ -83,6 +90,7 @@ All `/api/notes` routes and `logout` / `me` need an `Authorization: Bearer <toke
 | POST | `/api/notes` | Create a note |
 | PUT | `/api/notes/:id` | Update a note |
 | DELETE | `/api/notes/:id` | Delete a note |
+| POST | `/api/notes/import` | Import up to 100 notes |
 
 ## Project structure
 
